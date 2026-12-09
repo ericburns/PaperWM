@@ -49,9 +49,9 @@ export function enable(_extension) {
 }
 
 export function disable() {
-    previewPointerWatcher?.remove();
     previewPointerWatcher = null;
-    disableMultimonitorSupport();
+    pointerWatch = null;
+    PointerWatcher.destroyPointerWatcher();
 }
 
 /**
@@ -69,6 +69,9 @@ export function multimonitorSupport() {
 }
 
 export function enableMultimonitorSupport() {
+    if (pointerWatch)
+        return;
+
     pointerWatch = PointerWatcher.getPointerWatcher().addWatch(100,
         () => {
             // if overview return
